@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yeni TODO Ekle</title>
+    <link rel="stylesheet" href="../newTodoPage.css">
+</head>
+<body>
+   <div class="todo-container">
+    <div class="card-body">
+        <h5>Yeni TODO</h5>
+        <input type="text" placeholder="Burada değişecek değer yazacak.." id="todoValue">
+        <div class="buttonlar">
+            <a class="vazgeç" id="cancelBtn" href="#">Vazgeç</a>
+            <a href="#" id="saveBtn">Kaydet</a>
+        </div>
+        
+    </div>
+   </div> 
+
+   <script>
+
+    const electron = require("electron");
+
+    const { ipcRenderer } = electron;
+
+    let cancelBtn = document.getElementById('cancelBtn');
+    let saveBtn = document.getElementById('saveBtn');
+    let todoValue = document.getElementById('todoValue');
+
+
+    cancelBtn.addEventListener('click', () => {
+        ipcRenderer.send("newTodo:close")
+    })
+
+    saveBtn.addEventListener('click', () => {
+        ipcRenderer.send("newTodo:save", todoValue.value)
+    })
+
+   </script>
+</body>
+</html>

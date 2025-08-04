@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adolux</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Adolux | Electro.js dersleri</h1>
+        <div class="send">
+            <input type="text" id="value">
+            <button id="sendBtn">Gönder</button>
+        </div>
+        <div>
+            <button id="openNewBtn">Yeni bir pencere aç.</button>
+        </div>
+    </div>
+    
+    
+
+
+    <script>
+
+        const electron = require('electron');
+        const { ipcRenderer } = electron;
+
+        let sendBtn = document.querySelector("#sendBtn");
+        let inputValue = document.querySelector("#value");
+        let openNew = document.querySelector("#openNewBtn");
+
+        openNew.addEventListener("click", () => {
+            ipcRenderer.send("key:newWindow");
+        })
+
+
+
+        sendBtn.addEventListener("click", () => {
+            //ipcRenderer.send("key", "Adolux | Electron.js");
+            ipcRenderer.send("key:inputValue", inputValue.value);
+        });
+
+    </script>
+
+</body>
+</html>

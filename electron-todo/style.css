@@ -1,0 +1,55 @@
+.container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.giris{
+    display: flex;
+    flex-direction: row;
+}
+
+.liste{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    height: 30px;
+    width: 500px;
+    gap: 10px;
+    background-color: #582E48;
+    padding: 10px;
+    border-radius: 10px;
+    margin: 10px;
+}
+
+.liste > button {
+    height: 30px;
+    width: 30px;
+    border-radius: 5px;
+    background-color: #631a1a;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.liste > p{
+    font-size: 16px;
+    color: #F7F7F7;
+}
+
+.alert-container{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
+    width: 500px;
+    gap: 10px;
+    background-color: rgba(216, 83, 6, 0.933);
+    padding: 10px;
+    border-radius: 10px;
+    margin: 10px;
+}
+
